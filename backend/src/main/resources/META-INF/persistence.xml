@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <persistence-unit name="leaveHubPU" transaction-type="JTA">
+
+        <jta-data-source>jdbc/LeaveHubDS</jta-data-source>
+
+        <class>ro.employeeleavehub.entity.Department</class>
+        <class>ro.employeeleavehub.entity.Employee</class>
+        <class>ro.employeeleavehub.entity.LeaveType</class>
+        <class>ro.employeeleavehub.entity.LeaveRequest</class>
+        <class>ro.employeeleavehub.entity.LeaveWorkflow</class>
+        <class>ro.employeeleavehub.entity.Attachment</class>
+
+    </persistence-unit>
+
+</persistence>

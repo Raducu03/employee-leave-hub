@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manager Dashboard - Employee Leave Hub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="logo">
+        Employee Leave Hub
+    </div>
+
+    <div class="user-info">
+
+        <span id="managerName">
+            Manager
+        </span>
+
+        <span class="role">
+            DEPT_RESP
+        </span>
+
+        <button
+                id="logoutButton"
+                class="logout-button">
+            Deconectare
+        </button>
+
+    </div>
+
+</header>
+
+
+<div class="page">
+
+    <aside class="sidebar">
+
+        <nav>
+
+            <a
+                    href="index.html"
+                    class="nav-item">
+                Dashboard angajat
+            </a>
+
+            <button
+                    class="nav-item active">
+                Cereri de aprobat
+            </button>
+
+        </nav>
+
+    </aside>
+
+
+    <main class="content">
+
+        <section class="welcome-section">
+
+            <div>
+
+                <h1>
+                    Dashboard manager
+                </h1>
+
+                <p>
+                    Gestionează cererile de concediu în așteptare.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    Cereri în așteptare
+                </span>
+
+                <span
+                        id="managerPendingCount"
+                        class="stat-value">
+                    -
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="requests-section">
+
+            <div class="section-header">
+
+                <h2>
+                    Cereri în așteptare
+                </h2>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Angajat</th>
+                        <th>Tip</th>
+                        <th>Perioadă</th>
+                        <th>Zile</th>
+                        <th>Status</th>
+                        <th>Acțiuni</th>
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody id="managerRequestsTableBody">
+
+                    <tr>
+
+                        <td colspan="7">
+                            Se încarcă cererile...
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/manager.js"></script>
+
+</body>
+</html>

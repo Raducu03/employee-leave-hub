@@ -1,0 +1,9 @@
+POST http://localhost:8080/employee-leave-hub/api/leave-requests
+Content-Type: application/json
+
+{
+  "emplId": 3,
+  "leaveTypeId": 1,
+  "startDate": "2026-08-24",
+  "endDate": "2026-08-28"
+}

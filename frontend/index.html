@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Leave Hub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="logo">
+        Employee Leave Hub
+    </div>
+
+    <div class="user-info">
+
+        <span id="headerUserName">
+            Utilizator
+        </span>
+
+        <span
+                id="headerRole"
+                class="role">
+            USER
+        </span>
+
+        <button
+                id="logoutButton"
+                class="logout-button">
+            Deconectare
+        </button>
+
+    </div>
+
+</header>
+
+
+<div class="page">
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+        <nav>
+
+            <button
+                    id="dashboardButton"
+                    class="nav-item active">
+                Dashboard
+            </button>
+
+            <button
+                    id="myRequestsButton"
+                    class="nav-item">
+                Cererile mele
+            </button>
+
+            <button
+                    id="sidebarNewRequestButton"
+                    class="nav-item">
+                Cerere nouă
+            </button>
+
+            <a
+                    id="managerDashboardLink"
+                    href="manager.html"
+                    class="nav-item hidden">
+                Dashboard manager
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENT
+         ===================================================== -->
+
+    <main class="content">
+
+
+        <!-- =================================================
+             WELCOME
+             ================================================= -->
+
+        <section class="welcome-section">
+
+            <div>
+
+                <h1>
+                    Bun venit,
+                    <span id="employeeName">
+                        Utilizator
+                    </span>
+                </h1>
+
+                <p>
+                    Gestionează cererile tale de concediu.
+                </p>
+
+            </div>
+
+            <button
+                    id="newRequestButton"
+                    class="primary-button">
+                + Cerere nouă
+            </button>
+
+        </section>
+
+
+        <!-- =================================================
+             STATISTICI
+             ================================================= -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    Zile anuale
+                </span>
+
+                <span
+                        id="annualLeaveDays"
+                        class="stat-value">
+                    -
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    Zile disponibile
+                </span>
+
+                <span
+                        id="availableLeaveDays"
+                        class="stat-value">
+                    -
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="stat-label">
+                    Cereri în așteptare
+                </span>
+
+                <span
+                        id="pendingRequests"
+                        class="stat-value">
+                    -
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CERERILE MELE
+             ================================================= -->
+
+        <section
+                id="requestsSection"
+                class="requests-section">
+
+            <div class="section-header">
+
+                <h2>
+                    Cererile mele
+                </h2>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Tip</th>
+                        <th>Perioadă</th>
+                        <th>Zile</th>
+                        <th>Status</th>
+                        <th>Acțiuni</th>
+                        <th>Istoric</th>
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody id="requestsTableBody">
+
+                    <tr>
+
+                        <td colspan="7">
+                            Se încarcă datele...
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ISTORIC CERERE
+             ================================================= -->
+
+        <section
+                id="historySection"
+                class="request-form-section hidden">
+
+            <div class="history-header">
+
+                <h2 id="historyTitle">
+                    Istoric cerere
+                </h2>
+
+                <button
+                        id="closeHistoryButton"
+                        class="secondary-button">
+                    Închide
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+                        <th>Status anterior</th>
+                        <th>Status nou</th>
+                        <th>Modificat de</th>
+                        <th>Data</th>
+                        <th>Comentariu</th>
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody id="historyTableBody">
+
+                    <tr>
+
+                        <td colspan="5">
+                            Se încarcă istoricul...
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CERERE NOUĂ
+             ================================================= -->
+
+        <section
+                id="requestFormSection"
+                class="request-form-section hidden">
+
+            <h2>
+                Cerere nouă de concediu
+            </h2>
+
+
+            <form id="leaveRequestForm">
+
+
+                <!-- TIP CONCEDIU -->
+
+                <div class="form-group">
+
+                    <label for="leaveType">
+                        Tip concediu
+                    </label>
+
+                    <select
+                            id="leaveType"
+                            required>
+
+                        <option value="">
+                            Selectează tipul
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DATE -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="startDate">
+                            Data început
+                        </label>
+
+                        <input
+                                type="date"
+                                id="startDate"
+                                required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="endDate">
+                            Data final
+                        </label>
+
+                        <input
+                                type="date"
+                                id="endDate"
+                                required>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =========================================
+                     ATAȘAMENT
+                     Apare doar dacă tipul de concediu
+                     necesită document justificativ.
+                     ========================================= -->
+
+                <div
+                        id="attachmentGroup"
+                        class="form-group hidden">
+
+                    <label for="attachmentFile">
+                        Document justificativ
+                    </label>
+
+                    <input
+                            type="file"
+                            id="attachmentFile"
+                            accept=".pdf,.jpg,.jpeg,.png">
+
+                    <small>
+                        Atașamentul este obligatoriu pentru
+                        tipurile de concediu care necesită
+                        document justificativ.
+                        Formate acceptate:
+                        PDF, JPG, JPEG, PNG.
+                    </small>
+
+                </div>
+
+
+                <!-- BUTOANE -->
+
+                <div class="form-actions">
+
+                    <button
+                            type="button"
+                            id="cancelFormButton"
+                            class="secondary-button">
+                        Renunță
+                    </button>
+
+                    <button
+                            type="submit"
+                            class="primary-button">
+                        Trimite cererea
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+            <p id="formMessage"></p>
+
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
